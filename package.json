@@ -1,0 +1,10 @@
+{
+  "name": "long-tail-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  }
+}

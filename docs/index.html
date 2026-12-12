@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Tail Watch — follow small Solana coins, minus the jargon</title>
+<meta name="description" content="A friendly watchlist and big-movers alert feed for long-tail Solana coins. Real CoinGecko data, plain language.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap">
+<div class="logo">👀 Long-Tail Watch</div>
+<h1>Small Solana coins, watched for you.</h1>
+<p class="sub">Star the coins you care about. We flag the big moves — up or down 10%+ in a day, or trading that's suddenly very busy — in plain words, no jargon.</p>
+<p class="meta" id="meta">Loading fresh data…</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+<section id="alerts"><h2>🔔 Big movers today</h2><p class="hint">Coins that moved 10% or more in the last 24 hours, plus coins where trading looks unusually busy. Tap any coin for a plain-language card.</p><div id="alertFeed" class="feed"></div></section>
+<section id="browse"><h2>🪙 Browse coins</h2>
+<div class="controls">
+<input id="search" type="search" placeholder="Search a coin… try BONK or Jupiter" aria-label="Search coins">
+<div class="tabs" role="tablist">
+<button data-filter="all" class="on">All coins</button>
+<button data-filter="movers">Big movers</button>
+<button data-filter="busy">Busy trading</button>
+<button data-filter="watch">★ My watchlist <span id="watchCount"></span></button>
+</div>
+<select id="sort" aria-label="Sort coins">
+<option value="mcap">Biggest first</option><option value="move">Biggest move today</option>
+<option value="gain">Top gainers today</option><option value="volume">Most traded today</option>
+<option value="week">Best this week</option></select>
+</div>
+<p class="hint" id="count"></p><div id="grid" class="grid"></div>
+<p id="empty" class="empty" hidden></p></section>
+<section id="pools"><h2>🌊 Trending on Solana exchanges</h2><p class="hint">The most talked-about trading pools on Solana right now, from CoinGecko's on-chain data.</p><div id="poolList" class="feed"></div></section>
+<footer><p><strong>Data: CoinGecko</strong> · <span id="footMeta"></span></p>
+<p>Long-Tail Watch is a friendly viewer, not financial advice. Small coins can move fast and lose value — only follow what you understand. Your watchlist is saved only in this browser (localStorage); nothing is sent anywhere. Share it with a link like <code>?watch=bonk,popcat</code>.</p></footer>
+</main>
+<div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><button id="close" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
+<script src="app.js"></script></body></html>
