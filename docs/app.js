@@ -107,5 +107,5 @@ document.querySelectorAll(".tabs button[data-filter]").forEach(b=>b.addEventList
 fetch("data/data.json").then(r=>r.json()).then(d=>{DATA=d;render();
   const open=new URLSearchParams(location.search).get("coin"); if(open)openCoin(open);
   const view=new URLSearchParams(location.search).get("view")||location.hash.slice(1);
-  if(view&&document.getElementById(view))document.getElementById(view).scrollIntoView();
+  if(view&&document.getElementById(view))requestAnimationFrame(()=>window.scrollTo(0,document.getElementById(view).offsetTop-10));
 }).catch(()=>{$("#meta").textContent="Couldn't load data.json — run npm run fetch first.";});
